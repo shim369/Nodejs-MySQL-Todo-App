@@ -34,7 +34,8 @@ router.post('/', function(req, res, next) {
   });
   const todo = req.body.add;
   connection.execute(
-    `insert into tasks (user_id, content) values (1, '${todo}');`,
+    'INSERT INTO tasks (user_id, content) VALUES (1, ?)',
+    [todo],
     (error, results) => {
       console.log(error);
       res.redirect('/');
