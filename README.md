@@ -19,7 +19,7 @@ A server-rendered Todo app built with Express, EJS and MySQL. You can add todos 
 
 ## Getting started
 
-Create the database and table. The connection settings (`root` / `root` on `localhost`) are in `routes/index.js`.
+Create the database and table.
 
 ```sql
 CREATE DATABASE todo_app;
@@ -31,7 +31,9 @@ CREATE TABLE tasks (
 );
 ```
 
+Pass the MySQL password as an environment variable. `DB_HOST`, `DB_USER` and `DB_NAME` default to `localhost`, `root` and `todo_app`.
+
 ```bash
 npm install
-npm start   # http://localhost:3000
+DB_PASSWORD=<your MySQL password> npm start   # http://localhost:3000
 ```
